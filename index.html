@@ -388,7 +388,30 @@ body.light-theme .gallery-modal{background:rgba(10,18,29,.97);}
 }
 @media(prefers-reduced-motion:reduce){.project-gallery img,.project-gallery a,.project,.panel,.btn{transition:none!important;}}
 
-  </style>
+  
+/* ===== Gentle auto-moving project/certificate carousels ===== */
+.carousel-shell{position:relative;padding:4px 48px 28px;}
+.carousel-window{overflow:hidden;position:relative;}
+.carousel-track{display:flex;align-items:stretch;gap:22px;will-change:transform;transition:transform .85s cubic-bezier(.22,.72,.2,1);}
+.projects-carousel .project-grid{display:flex;}
+.projects-carousel .project{flex:0 0 min(82%,920px);width:min(82%,920px);min-width:0;}
+.projects-carousel .project.featured{flex:0 0 min(88%,1040px);}
+.projects-carousel .project:not(.featured){min-height:340px;}
+.cert-carousel .cert-grid{display:flex;}
+.cert-carousel .cert-card{flex:0 0 min(100%,390px);}
+.carousel-arrow{position:absolute;z-index:3;top:45%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--text);background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:1.35rem;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;}
+.carousel-arrow:hover:not(:disabled){transform:translateY(-50%) scale(1.08);background:rgba(80,224,203,.13);border-color:var(--teal);}
+.carousel-arrow:disabled{opacity:.28;cursor:default;}
+.carousel-prev{left:2px;}.carousel-next{right:2px;}
+.carousel-dots{display:flex;justify-content:center;gap:7px;margin-top:16px;}
+.carousel-dot{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--muted);opacity:.4;cursor:pointer;transition:width .25s,opacity .25s,background .25s;}
+.carousel-dot.active{width:22px;border-radius:99px;background:var(--teal);opacity:1;}
+.carousel-shell:hover .carousel-track,.carousel-shell:focus-within .carousel-track{transition-duration:.65s;}
+body.light-theme .carousel-arrow{background:#fff;box-shadow:0 8px 24px rgba(34,57,84,.12);}
+@media(max-width:760px){.carousel-shell{padding:4px 34px 24px}.projects-carousel .project,.projects-carousel .project.featured{flex-basis:100%;padding:23px}.projects-carousel .project-gallery{grid-template-columns:repeat(2,minmax(0,1fr));}.projects-carousel .project-gallery img{height:150px}.carousel-arrow{width:32px;height:32px;font-size:1.15rem}.carousel-prev{left:0}.carousel-next{right:0}}
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none!important}}
+
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -526,7 +549,9 @@ body.light-theme .gallery-modal{background:rgba(10,18,29,.97);}
     <section id="projects">
       <div class="container">
         <div class="section-head"><div class="section-kicker">Portfolio projects</div><h2>Power BI case studies.</h2><p class="section-intro">Interactive dashboards and analysis projects built to explore business performance and support data-driven decisions.</p></div>
-        <div class="project-grid">
+        <div class="projects-carousel carousel-shell" data-carousel="projects">
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous project">‹</button>
+          <div class="carousel-window"><div class="project-grid carousel-track">
           <article class="panel project featured"><div class="project-icon" aria-hidden="true">▤</div><h3>Global Sales & Financial Performance Analysis</h3><p>An interactive Power BI dashboard analyzing sales performance, revenue, profitability, product quantities, cost trends, and regional distribution.</p>
             <div class="project-gallery" aria-label="Dashboard page previews">
               <a href="global-sales-page-sales.webp" data-gallery="global-sales" data-caption="Sales Dashboard"><img src="global-sales-page-sales.webp" alt="Global Sales dashboard page preview"></a>
@@ -537,6 +562,9 @@ body.light-theme .gallery-modal{background:rgba(10,18,29,.97);}
             <div class="project-links"><a class="btn btn-primary" href="https://lnkd.in/p/ddqvwkwK" target="_blank" rel="noopener">View on LinkedIn ↗</a></div><span class="status">Published project</span></article>
           <article class="panel project"><div class="project-icon" aria-hidden="true">◎</div><h3>HR Analytics & Employee Attrition</h3><p>An HR analytics case study exploring employee attrition, workforce demographics, job roles, and employee retention patterns through interactive Power BI visuals.</p><span class="status">In progress</span></article>
           <article class="panel project"><div class="project-icon" aria-hidden="true">✦</div><h3>Future Project</h3><p>A third portfolio project will be added once the topic and analysis are selected.</p><span class="status">Coming soon</span></article>
+          </div></div>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next project">›</button>
+          <div class="carousel-dots" aria-label="Project carousel position"></div>
         </div>
         <p class="project-note">Click any dashboard preview to open the full-screen gallery. Use the side arrows or keyboard arrow keys to browse all four pages. The LinkedIn button takes visitors to the project publication.</p>
       </div>
@@ -545,11 +573,16 @@ body.light-theme .gallery-modal{background:rgba(10,18,29,.97);}
     <section id="certifications">
       <div class="container">
         <div class="section-head"><div class="section-kicker">Certification</div><h2>Learning & credentials.</h2><p class="section-intro">Professional training supporting my data analytics journey.</p></div>
-        <div class="cert-grid">
+        <div class="cert-carousel carousel-shell" data-carousel="certificates">
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous certificate" disabled>‹</button>
+          <div class="carousel-window"><div class="cert-grid carousel-track">
           <article class="panel cert-card">
             <button class="cert-preview-button" type="button" id="certificate-viewer-open" aria-label="Open certificate full screen"><img src="certificate-preview.png" alt="Preview of Amir's Data Analysis Diploma certificate"><span class="cert-preview-overlay">Click to view full screen ↗</span></button>
             <div class="cert-details"><span class="status">Completed · 40 hours</span><h3>Data Analysis Diploma — Excel & Power BI</h3><p>Pioneers Hub Academy · February 2026</p><p class="cert-small">Focus: data analysis and visualization</p><div class="cert-actions"><a class="btn btn-primary" href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
           </article>
+          </div></div>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next certificate" disabled>›</button>
+          <div class="carousel-dots" aria-label="Certificate carousel position"></div>
         </div>
       </div>
     </section>
@@ -634,6 +667,24 @@ body.light-theme .gallery-modal{background:rgba(10,18,29,.97);}
     function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
     openCert?.addEventListener('click',showCert); closeCert?.addEventListener('click',hideCert);
     document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&certModal.classList.contains('open'))hideCert();});
+
+
+    // Slow, user-controlled carousels. Autoplay pauses while hovered/focused.
+    function setupCarousel(shell, autoMove){
+      if(!shell)return;
+      const windowEl=shell.querySelector('.carousel-window'), track=shell.querySelector('.carousel-track');
+      const cards=[...track.children], prev=shell.querySelector('.carousel-prev'), next=shell.querySelector('.carousel-next'), dots=shell.querySelector('.carousel-dots');
+      if(cards.length<2){prev.disabled=true;next.disabled=true;return;}
+      let index=0, paused=false, timer=null;
+      cards.forEach((_,i)=>{const dot=document.createElement('button');dot.className='carousel-dot'+(i===0?' active':'');dot.setAttribute('aria-label',`Go to item ${i+1}`);dot.addEventListener('click',()=>go(i));dots.appendChild(dot);});
+      function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft-track.offsetLeft;track.style.transform=`translateX(${-offset}px)`;dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
+      prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
+      shell.addEventListener('mouseenter',()=>paused=true);shell.addEventListener('mouseleave',()=>paused=false);shell.addEventListener('focusin',()=>paused=true);shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget))paused=false;});
+      if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},5600);}
+      window.addEventListener('resize',()=>go(index));
+    }
+    setupCarousel(document.querySelector('[data-carousel="projects"]'),true);
+    setupCarousel(document.querySelector('[data-carousel="certificates"]'),true);
 
     // Add a gentle reveal effect as sections enter the viewport.
     const revealTargets = document.querySelectorAll('.section-head, .about-grid, .job, .skill-card, .project, .education-card, .contact-panel, .quick-facts .fact, .analytics-kpi, .chart-card');
