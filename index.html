@@ -130,19 +130,34 @@
     .date { white-space: nowrap; color: var(--muted); font-size: .84rem; border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; }
     .job ul { color: #bdcada; padding-left: 19px; margin: 17px 0 0; }
     .job li { margin: 7px 0; padding-left: 3px; }
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .project { padding: 23px; display: flex; flex-direction: column; min-height: 235px; position: relative; overflow: hidden; }
-    .project::after { content: ""; position: absolute; width: 125px; height: 125px; right: -58px; bottom: -65px; border: 1px solid rgba(117,169,255,.2); border-radius: 36px; transform: rotate(35deg); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .project { padding: 28px; display: flex; flex-direction: column; min-height: 260px; position: relative; overflow: hidden; isolation:isolate; }
+    .project::before { content:"";position:absolute;width:150px;height:150px;right:-52px;top:-64px;border:1px solid rgba(69,214,197,.16);border-radius:50%;box-shadow:0 0 0 20px rgba(69,214,197,.025),0 0 0 42px rgba(117,169,255,.025);z-index:-1;pointer-events:none; }
+    .project::after { content: ""; position: absolute; width: 105px; height: 105px; right: -46px; bottom: -50px; border: 1px solid rgba(117,169,255,.2); border-radius: 28px; transform: rotate(35deg); z-index:-1;pointer-events:none; }
+    .project.featured { grid-column:1/-1; }
+    .project:hover::before { animation:project-orbit 7s linear infinite; }
+    @keyframes project-orbit { to { transform:rotate(360deg); } }
     .project:hover { transform: translateY(-6px); }
     .project-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; color: var(--teal); background: rgba(69,214,197,.1); font-size: 1.25rem; }
     .project h3 { margin: 17px 0 8px; font-size: 1.06rem; }
     .project p { color: var(--muted); margin: 0 0 17px; font-size: .91rem; }
     .status { margin-top: auto; align-self: flex-start; border: 1px solid rgba(117,169,255,.28); background: rgba(117,169,255,.08); color: #c9dcff; padding: 6px 9px; border-radius: 8px; font-size: .76rem; font-weight: 750; }
     .project-note { margin-top: 17px; color: var(--muted); font-size: .86rem; }
-    .project-gallery { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px; }
-    .project-gallery a { display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#070b12; }
-    .project-gallery img { width:100%;height:120px;object-fit:cover;display:block;transition:transform .25s; }
-    .project-gallery a:hover img { transform:scale(1.04); }
+    .project-gallery { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px; }
+    .project-gallery a { display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#070b12;cursor:zoom-in;position:relative; }
+    .project-gallery img { width:100%;height:175px;object-fit:cover;object-position:center;display:block;transition:transform .3s,filter .3s; }
+    .project-gallery a:hover img { transform:scale(1.045);filter:brightness(1.08); }
+    .project-gallery a::after { content:"↗ View";position:absolute;right:9px;bottom:9px;padding:5px 8px;border-radius:8px;background:rgba(5,10,18,.78);color:#eaf4ff;font-size:.72rem;opacity:0;transition:opacity .2s; }
+    .project-gallery a:hover::after {opacity:1;}
+    .gallery-modal {position:fixed;inset:0;z-index:10000;background:rgba(2,5,10,.96);display:none;align-items:center;justify-content:center;padding:62px 64px 38px;}
+    .gallery-modal.open {display:flex;}
+    .gallery-modal img {max-width:100%;max-height:calc(100vh - 115px);object-fit:contain;border-radius:12px;box-shadow:0 20px 70px rgba(0,0,0,.45);}
+    .gallery-modal button {position:absolute;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#fff;border-radius:50%;width:44px;height:44px;font-size:1.35rem;cursor:pointer;display:grid;place-items:center;}
+    .gallery-close {top:16px;right:18px;}
+    .gallery-prev {left:18px;top:50%;transform:translateY(-50%);}
+    .gallery-next {right:18px;top:50%;transform:translateY(-50%);}
+    .gallery-count {position:absolute;top:22px;left:50%;transform:translateX(-50%);color:#e9f1fb;font-size:.9rem;letter-spacing:.04em;}
+    .gallery-caption {position:absolute;bottom:15px;left:50%;transform:translateX(-50%);color:#aebed1;font-size:.86rem;white-space:nowrap;}
     .project-links { display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px; }
     .project-links .btn { font-size:.82rem;padding:9px 12px; }
     .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -245,7 +260,9 @@
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr .65fr; gap: 30px; }
 
-      .skills-grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-gallery {grid-template-columns:repeat(2,minmax(0,1fr));}
+      .project-gallery img {height:155px;}
       .about-grid { grid-template-columns: 1fr; }
       .contact-panel { align-items: flex-start; flex-direction: column; }
     }
@@ -263,6 +280,11 @@
       .quick-facts { grid-template-columns: 1fr; margin-top: 36px; }
       section { padding: 57px 0; }
       .skills-grid, .project-grid, .education-grid { grid-template-columns: 1fr; }
+      .project.featured {grid-column:auto;}
+      .project-gallery img {height:140px;}
+      .gallery-modal {padding:56px 12px 35px;}
+      .gallery-modal button {width:38px;height:38px;}
+      .gallery-prev {left:8px;} .gallery-next {right:8px;}
       .job { padding: 21px; }
       .job-top { flex-direction: column; gap: 9px; }
       .date { white-space: normal; }
@@ -414,18 +436,18 @@
       <div class="container">
         <div class="section-head"><div class="section-kicker">Portfolio projects</div><h2>Power BI case studies.</h2><p class="section-intro">Interactive dashboards and analysis projects built to explore business performance and support data-driven decisions.</p></div>
         <div class="project-grid">
-          <article class="panel project"><div class="project-icon" aria-hidden="true">▤</div><h3>Global Sales & Financial Performance Analysis</h3><p>An interactive Power BI dashboard analyzing sales performance, revenue, profitability, product quantities, cost trends, and regional distribution.</p>
+          <article class="panel project featured"><div class="project-icon" aria-hidden="true">▤</div><h3>Global Sales & Financial Performance Analysis</h3><p>An interactive Power BI dashboard analyzing sales performance, revenue, profitability, product quantities, cost trends, and regional distribution.</p>
             <div class="project-gallery" aria-label="Dashboard page previews">
-              <a href="global-sales-page-sales.webp" target="_blank" rel="noopener"><img src="global-sales-page-sales.webp" alt="Global Sales dashboard page preview"></a>
-              <a href="global-sales-page-profit.webp" target="_blank" rel="noopener"><img src="global-sales-page-profit.webp" alt="Profit dashboard page preview"></a>
-              <a href="global-sales-page-quantity.webp" target="_blank" rel="noopener"><img src="global-sales-page-quantity.webp" alt="Quantity dashboard page preview"></a>
-              <a href="global-sales-page-cost.webp" target="_blank" rel="noopener"><img src="global-sales-page-cost.webp" alt="Cost dashboard page preview"></a>
+              <a href="global-sales-page-sales.webp" data-gallery="global-sales" data-caption="Sales Dashboard"><img src="global-sales-page-sales.webp" alt="Global Sales dashboard page preview"></a>
+              <a href="global-sales-page-profit.webp" data-gallery="global-sales" data-caption="Profit Dashboard"><img src="global-sales-page-profit.webp" alt="Profit dashboard page preview"></a>
+              <a href="global-sales-page-quantity.webp" data-gallery="global-sales" data-caption="Quantity Dashboard"><img src="global-sales-page-quantity.webp" alt="Quantity dashboard page preview"></a>
+              <a href="global-sales-page-cost.webp" data-gallery="global-sales" data-caption="Cost Dashboard"><img src="global-sales-page-cost.webp" alt="Cost dashboard page preview"></a>
             </div>
             <div class="project-links"><a class="btn btn-primary" href="https://lnkd.in/p/ddqvwkwK" target="_blank" rel="noopener">View on LinkedIn ↗</a></div><span class="status">Published project</span></article>
           <article class="panel project"><div class="project-icon" aria-hidden="true">◎</div><h3>HR Analytics & Employee Attrition</h3><p>An HR analytics case study exploring employee attrition, workforce demographics, job roles, and employee retention patterns through interactive Power BI visuals.</p><span class="status">In progress</span></article>
           <article class="panel project"><div class="project-icon" aria-hidden="true">✦</div><h3>Future Project</h3><p>A third portfolio project will be added once the topic and analysis are selected.</p><span class="status">Coming soon</span></article>
         </div>
-        <p class="project-note">Dashboard screenshots open in a new tab when clicked. The LinkedIn button takes visitors to the project publication.</p>
+        <p class="project-note">Click any dashboard preview to open the full-screen gallery. Use the side arrows or keyboard arrow keys to browse all four pages. The LinkedIn button takes visitors to the project publication.</p>
       </div>
     </section>
 
@@ -440,6 +462,14 @@
         </div>
       </div>
     </section>
+    <div class="gallery-modal" id="project-gallery-modal" role="dialog" aria-modal="true" aria-label="Project image gallery">
+      <button class="gallery-close" type="button" aria-label="Close gallery">×</button>
+      <button class="gallery-prev" type="button" aria-label="Previous image">‹</button>
+      <span class="gallery-count" id="gallery-count">1 / 4</span>
+      <img id="gallery-modal-image" src="" alt="Full-screen dashboard preview">
+      <span class="gallery-caption" id="gallery-caption">Sales Dashboard</span>
+      <button class="gallery-next" type="button" aria-label="Next image">›</button>
+    </div>
     <div class="pdf-modal" id="certificate-modal" aria-hidden="true"><div class="pdf-modal-header"><strong>Power BI & Data Analysis Certificate</strong><a href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open PDF ↗</a><button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button></div><iframe src="Power-BI-Data-Analysis-Certificate.pdf" title="Certificate PDF full-screen viewer"></iframe></div>
     <section id="education">
       <div class="container">
@@ -488,6 +518,23 @@
     function setTheme(light){document.body.classList.toggle('light-theme',light);themeToggle.textContent=light?'🌙':'☀️';themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');themeToggle.title=light?'Switch to dark mode':'Switch to light mode';try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch(e){}}
     let savedTheme='dark';try{savedTheme=localStorage.getItem('portfolio-theme')||'dark'}catch(e){}
     setTheme(savedTheme==='light');themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light-theme')));
+
+    // Full-screen project gallery with arrow controls and keyboard navigation.
+    const galleryModal=document.getElementById('project-gallery-modal');
+    const galleryImage=document.getElementById('gallery-modal-image');
+    const galleryCount=document.getElementById('gallery-count');
+    const galleryCaption=document.getElementById('gallery-caption');
+    const galleryItems=[...document.querySelectorAll('[data-gallery="global-sales"]')];
+    let galleryIndex=0;
+    function showGalleryImage(index){galleryIndex=(index+galleryItems.length)%galleryItems.length;const item=galleryItems[galleryIndex];galleryImage.src=item.href;galleryImage.alt=item.querySelector('img').alt;galleryCaption.textContent=item.dataset.caption||'';galleryCount.textContent=`${galleryIndex+1} / ${galleryItems.length}`;}
+    function openGallery(index){showGalleryImage(index);galleryModal.classList.add('open');document.body.classList.add('modal-open');}
+    function closeGallery(){galleryModal.classList.remove('open');document.body.classList.remove('modal-open');galleryImage.src='';}
+    galleryItems.forEach((item,index)=>item.addEventListener('click',event=>{event.preventDefault();openGallery(index);}));
+    galleryModal.querySelector('.gallery-close').addEventListener('click',closeGallery);
+    galleryModal.querySelector('.gallery-prev').addEventListener('click',()=>showGalleryImage(galleryIndex-1));
+    galleryModal.querySelector('.gallery-next').addEventListener('click',()=>showGalleryImage(galleryIndex+1));
+    galleryModal.addEventListener('click',event=>{if(event.target===galleryModal)closeGallery();});
+    document.addEventListener('keydown',event=>{if(!galleryModal.classList.contains('open'))return;if(event.key==='Escape')closeGallery();if(event.key==='ArrowLeft')showGalleryImage(galleryIndex-1);if(event.key==='ArrowRight')showGalleryImage(galleryIndex+1);});
 
     const certModal=document.getElementById('certificate-modal');
     const openCert=document.getElementById('certificate-viewer-open');
