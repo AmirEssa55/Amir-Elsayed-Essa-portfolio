@@ -227,21 +227,21 @@
     /* High-contrast, clean light theme */
     body.light-theme {
       --bg:#fbfcfe;--bg-soft:#f0f4f8;--panel:#ffffff;--panel-solid:#ffffff;
-      --line:rgba(31,49,73,.20);--text:#142238;--muted:#43566e;
+      --line:rgba(31,49,73,.20);--text:#142238;--muted:#34465d;
       --teal:#087f78;--teal-dark:#075e58;--blue:#2868c7;
       --shadow:0 16px 42px rgba(26,45,69,.10);
       background:radial-gradient(ellipse at 12% 4%,rgba(8,127,120,.055),transparent 34rem),radial-gradient(ellipse at 92% 22%,rgba(40,104,199,.045),transparent 30rem),var(--bg);color:var(--text);
     }
     body.light-theme .topbar { background:rgba(251,252,254,.96); }
     body.light-theme .hero-role,body.light-theme .about-copy { color:#263b55; }
-    body.light-theme .hero-copy,body.light-theme .section-intro,body.light-theme .project p,body.light-theme .education-card p,body.light-theme .contact-panel p,body.light-theme .info-row span:first-child { color:#43566e; }
+    body.light-theme .hero-copy,body.light-theme .section-intro,body.light-theme .project p,body.light-theme .education-card p,body.light-theme .contact-panel p,body.light-theme .info-row span:first-child { color:#34465d; }
     body.light-theme .interactive-chart { background:linear-gradient(145deg,#ffffff,#f1f6fb);border-color:rgba(8,127,120,.25); }
-    body.light-theme .chart-label { color:#43566e; }
-    body.light-theme .chart-footer { color:#52677f; }
-    body.light-theme .chart-grid path { stroke:#52677f;stroke-opacity:.20; }
+    body.light-theme .chart-label { color:#34465d; }
+    body.light-theme .chart-footer { color:#40536b; }
+    body.light-theme .chart-grid path { stroke:#40536b;stroke-opacity:.20; }
     body.light-theme .fact { background:linear-gradient(145deg,#ffffff,#f4f7fb); }
     body.light-theme .tag { color:#075e58;background:rgba(8,127,120,.09);border-color:rgba(8,127,120,.2); }
-    body.light-theme .nav-links a { color:#43566e; }
+    body.light-theme .nav-links a { color:#34465d; }
     body.light-theme .nav-links a:hover,body.light-theme .nav-links a:focus-visible { color:var(--teal-dark); }
     body.light-theme .btn-secondary { color:var(--text);background:#ffffff;border-color:rgba(31,49,73,.22); }
     body.light-theme .contact-links a,body.light-theme .call-details summary,body.light-theme .call-options a { color:#263b55;background:#ffffff;border-color:rgba(31,49,73,.20); }
@@ -253,7 +253,7 @@
     body.light-theme .job ul { color:#344a63; }
     body.light-theme .status { color:#23466f;background:#edf4ff;border-color:#c3d5ef; }
     body.light-theme .contact-panel { background:linear-gradient(120deg,#ffffff,#eef7f7);border-color:rgba(31,49,73,.16); }
-    body.light-theme footer { color:#52677f; }
+    body.light-theme footer { color:#40536b; }
     body.light-theme .call-options a:hover,body.light-theme .contact-links a:hover { color:var(--teal-dark); }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -353,7 +353,7 @@ section{padding:88px 0;}
 footer{border-top-color:rgba(147,180,210,.14);}
 /* A cleaner, softly tinted light palette */
 body.light-theme{
- --bg:#f5f8fc;--bg-soft:#eaf0f7;--panel:#ffffff;--panel-solid:#ffffff;--line:rgba(37,61,89,.16);--text:#14243a;--muted:#52657d;--teal:#087f78;--teal-dark:#075e58;--blue:#356fcb;--shadow:0 18px 48px rgba(34,57,84,.10);
+ --bg:#f5f8fc;--bg-soft:#eaf0f7;--panel:#ffffff;--panel-solid:#ffffff;--line:rgba(37,61,89,.16);--text:#14243a;--muted:#34465d;--teal:#087f78;--teal-dark:#075e58;--blue:#356fcb;--shadow:0 18px 48px rgba(34,57,84,.10);
  background:radial-gradient(ellipse at 7% 0%,rgba(8,127,120,.075),transparent 38rem),radial-gradient(ellipse at 95% 18%,rgba(53,111,203,.065),transparent 34rem),linear-gradient(180deg,#f8fbff,#f3f7fb 54%,#f8fbff);color:var(--text);
 }
 body.light-theme .topbar{background:rgba(248,251,255,.86);border-bottom-color:rgba(37,61,89,.12);}
@@ -483,6 +483,24 @@ body.light-theme .status {
   color: #2d435d;
 }
 
+
+    /* Stronger contrast for descriptive details beneath section headings in Day Mode */
+    body.light-theme .section-intro,
+    body.light-theme .hero-copy,
+    body.light-theme .project p,
+    body.light-theme .project-note,
+    body.light-theme .cert-details p,
+    body.light-theme .education-card p,
+    body.light-theme .contact-panel p,
+    body.light-theme .about-copy,
+    body.light-theme .job ul,
+    body.light-theme .company,
+    body.light-theme .date,
+    body.light-theme .info-row span:first-child,
+    body.light-theme .fact span,
+    body.light-theme footer {
+      color: #1d2d43 !important;
+    }
 </style>
 </head>
 <body>
@@ -717,8 +735,8 @@ body.light-theme .status {
 
     const themeToggle=document.getElementById('theme-toggle');
     function setTheme(light){document.body.classList.toggle('light-theme',light);themeToggle.textContent=light?'🌙':'☀️';themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');themeToggle.title=light?'Switch to dark mode':'Switch to light mode';try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch(e){}}
-    let savedTheme='dark';try{savedTheme=localStorage.getItem('portfolio-theme')||'dark'}catch(e){}
-    setTheme(savedTheme==='light');themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light-theme')));
+    // Always open in dark mode by default; the visitor can switch to light mode manually.
+    setTheme(false);themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light-theme')));
 
     // Full-screen project gallery with arrow controls and keyboard navigation.
     const galleryModal=document.getElementById('project-gallery-modal');
