@@ -501,6 +501,18 @@ body.light-theme .status {
     body.light-theme footer {
       color: #1d2d43 !important;
     }
+
+
+/* Wider project windows only: expand the project carousel beyond the normal content column */
+@media (min-width: 1001px) {
+  .projects-carousel { width: calc(100% + 120px); margin-left: -60px; }
+  .projects-carousel .project { flex-basis: min(96%, 1280px); width: min(96%, 1280px); }
+  .projects-carousel .project.featured { flex-basis: min(96%, 1280px); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .projects-carousel .project,
+  .projects-carousel .project.featured { flex-basis: 94%; width: 94%; }
+}
 </style>
 </head>
 <body>
