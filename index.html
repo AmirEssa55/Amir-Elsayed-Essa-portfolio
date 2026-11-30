@@ -436,6 +436,26 @@ section{padding:58px 0;}
   .project-gallery.hr-gallery { grid-template-columns: 1fr; gap: 12px; }
   .project-gallery.hr-gallery img { height: auto; max-height: 320px; aspect-ratio: 16 / 9; }
 }
+
+/* Global Sales gallery: larger 2x2 dashboard layout */
+.project-gallery.global-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 20px 0 22px;
+}
+.project-gallery.global-gallery img {
+  height: clamp(250px, 27vw, 370px);
+  width: 100%;
+  object-fit: contain;
+  padding: 7px;
+  background: #0a1524;
+}
+@media (max-width: 640px) {
+  .project-gallery.global-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .project-gallery.global-gallery img { height: clamp(145px, 42vw, 210px); padding: 3px; }
+}
+
 </style>
 </head>
 <body>
@@ -578,7 +598,7 @@ section{padding:58px 0;}
           <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous project">‹</button>
           <div class="carousel-window"><div class="project-grid carousel-track">
           <article class="panel project featured"><div class="project-icon" aria-hidden="true">▤</div><h3>Global Sales & Financial Performance Analysis</h3><p>An interactive Power BI dashboard analyzing sales performance, revenue, profitability, product quantities, cost trends, and regional distribution.</p>
-            <div class="project-gallery" aria-label="Dashboard page previews">
+            <div class="project-gallery global-gallery" aria-label="Dashboard page previews">
               <a href="global-sales-page-sales.webp" data-gallery="global-sales" data-caption="Sales Dashboard"><img src="global-sales-page-sales.webp" alt="Global Sales dashboard page preview"></a>
               <a href="global-sales-page-profit.webp" data-gallery="global-sales" data-caption="Profit Dashboard"><img src="global-sales-page-profit.webp" alt="Profit dashboard page preview"></a>
               <a href="global-sales-page-quantity.webp" data-gallery="global-sales" data-caption="Quantity Dashboard"><img src="global-sales-page-quantity.webp" alt="Quantity dashboard page preview"></a>
