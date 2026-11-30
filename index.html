@@ -394,8 +394,8 @@ body.light-theme .gallery-modal{background:rgba(10,18,29,.97);}
 .carousel-window{overflow:hidden;position:relative;}
 .carousel-track{display:flex;align-items:stretch;gap:22px;will-change:transform;transition:transform .85s cubic-bezier(.22,.72,.2,1);}
 .projects-carousel .project-grid{display:flex;}
-.projects-carousel .project{flex:0 0 min(82%,920px);width:min(82%,920px);min-width:0;}
-.projects-carousel .project.featured{flex:0 0 min(88%,1040px);}
+.projects-carousel .project{flex:0 0 min(82%,920px);width:min(82%,920px);min-width:0;padding:22px 24px;}
+.projects-carousel .project.featured{flex:0 0 min(88%,1040px);padding:23px 25px;}
 .projects-carousel .project:not(.featured){min-height:340px;}
 .cert-carousel .cert-grid{display:flex;}
 .cert-carousel .cert-card{flex:0 0 min(100%,390px);}
@@ -431,7 +431,7 @@ section{padding:58px 0;}
 
 /* HR project: use the full gallery width for its two dashboard pages */
 .project-gallery.hr-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width:100%; }
-.project-gallery.hr-gallery img { height: clamp(260px, 28vw, 390px); width:100%; object-fit: contain; padding: 6px; }
+.project-gallery.hr-gallery img { height: clamp(225px, 24vw, 330px); width:100%; object-fit: contain; padding: 6px; }
 @media (max-width: 700px) {
   .project-gallery.hr-gallery { grid-template-columns: 1fr; gap: 12px; }
   .project-gallery.hr-gallery img { height: auto; max-height: 320px; aspect-ratio: 16 / 9; }
@@ -445,7 +445,7 @@ section{padding:58px 0;}
   margin: 20px 0 22px;
 }
 .project-gallery.global-gallery img {
-  height: clamp(185px, 20vw, 275px);
+  height: clamp(160px, 17vw, 225px);
   width: 100%;
   object-fit: contain;
   padding: 7px;
@@ -730,7 +730,7 @@ section{padding:58px 0;}
       function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft-track.offsetLeft;track.style.transform=`translateX(${-offset}px)`;dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
       prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
       shell.addEventListener('mouseenter',()=>paused=true);shell.addEventListener('mouseleave',()=>paused=false);shell.addEventListener('focusin',()=>paused=true);shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget))paused=false;});
-      if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},2000);}
+      if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},3500);}
       window.addEventListener('resize',()=>go(index));
     }
     setupCarousel(document.querySelector('[data-carousel="projects"]'),true);
