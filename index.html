@@ -428,6 +428,14 @@ section{padding:58px 0;}
 .contact-panel{padding:29px;}
 @media(max-width:900px){.hero{padding-top:70px;padding-bottom:54px;}section{padding:49px 0;}.section-head{margin-bottom:24px;}}
 @media(max-width:640px){.hero{padding-top:48px;padding-bottom:38px;}section{padding:40px 0;}.quick-facts{margin-top:28px;}.section-head{margin-bottom:21px;}.project{padding:22px;min-height:unset;}.project.featured{padding:23px;}.project-gallery{margin:14px 0 17px;gap:9px;}.cert-grid{gap:14px;}.contact-panel{padding:22px;}}
+
+/* HR project: use the full gallery width for its two dashboard pages */
+.project-gallery.hr-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width:100%; }
+.project-gallery.hr-gallery img { height: clamp(260px, 28vw, 390px); width:100%; object-fit: contain; padding: 6px; }
+@media (max-width: 700px) {
+  .project-gallery.hr-gallery { grid-template-columns: 1fr; gap: 12px; }
+  .project-gallery.hr-gallery img { height: auto; max-height: 320px; aspect-ratio: 16 / 9; }
+}
 </style>
 </head>
 <body>
@@ -578,7 +586,7 @@ section{padding:58px 0;}
             </div>
             <div class="project-links"><a class="btn btn-primary" href="https://lnkd.in/p/ddqvwkwK" target="_blank" rel="noopener">View on LinkedIn ↗</a></div><span class="status">Published project</span></article>
           <article class="panel project featured"><div class="project-icon" aria-hidden="true">◎</div><h3>HR Analytics & Employee Attrition</h3><p>An interactive Power BI dashboard analyzing workforce demographics, employee distribution, attrition patterns, overtime impact, and early-tenure turnover to support HR insights and retention decisions.</p>
-            <div class="project-gallery" aria-label="HR dashboard page previews">
+            <div class="project-gallery hr-gallery" aria-label="HR dashboard page previews">
               <a href="HR Analysis.PNG" data-gallery="hr-attrition" data-caption="HR Overview Dashboard"><img src="HR Analysis.PNG" alt="HR Analysis dashboard overview"></a>
               <a href="Attrition Analysis.PNG" data-gallery="hr-attrition" data-caption="Attrition Analysis Dashboard"><img src="Attrition Analysis.PNG" alt="Attrition Analysis dashboard"></a>
             </div>
@@ -670,12 +678,12 @@ section{padding:58px 0;}
     const galleryImage=document.getElementById('gallery-modal-image');
     const galleryCount=document.getElementById('gallery-count');
     const galleryCaption=document.getElementById('gallery-caption');
-    const galleryItems=[...document.querySelectorAll('[data-gallery="global-sales"]')];
-    let galleryIndex=0;
+    // Each project's gallery is independent; arrows/keyboard cycle only within that project's images.
+    let galleryItems=[], galleryIndex=0;
     function showGalleryImage(index){galleryIndex=(index+galleryItems.length)%galleryItems.length;const item=galleryItems[galleryIndex];galleryImage.src=item.href;galleryImage.alt=item.querySelector('img').alt;galleryCaption.textContent=item.dataset.caption||'';galleryCount.textContent=`${galleryIndex+1} / ${galleryItems.length}`;}
-    function openGallery(index){showGalleryImage(index);galleryModal.classList.add('open');document.body.classList.add('modal-open');}
-    function closeGallery(){galleryModal.classList.remove('open');document.body.classList.remove('modal-open');galleryImage.src='';}
-    galleryItems.forEach((item,index)=>item.addEventListener('click',event=>{event.preventDefault();openGallery(index);}));
+    function openGallery(items,index){galleryItems=items;showGalleryImage(index);galleryModal.classList.add('open');document.body.classList.add('modal-open');}
+    function closeGallery(){galleryModal.classList.remove('open');document.body.classList.remove('modal-open');galleryImage.src='';galleryItems=[];}
+    document.querySelectorAll('[data-gallery]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();const group=item.dataset.gallery;const groupItems=[...document.querySelectorAll(`[data-gallery="${group}"]`)];openGallery(groupItems,groupItems.indexOf(item));}));
     galleryModal.querySelector('.gallery-close').addEventListener('click',closeGallery);
     galleryModal.querySelector('.gallery-prev').addEventListener('click',()=>showGalleryImage(galleryIndex-1));
     galleryModal.querySelector('.gallery-next').addEventListener('click',()=>showGalleryImage(galleryIndex+1));
@@ -702,7 +710,7 @@ section{padding:58px 0;}
       function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft-track.offsetLeft;track.style.transform=`translateX(${-offset}px)`;dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
       prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
       shell.addEventListener('mouseenter',()=>paused=true);shell.addEventListener('mouseleave',()=>paused=false);shell.addEventListener('focusin',()=>paused=true);shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget))paused=false;});
-      if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},5600);}
+      if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},2000);}
       window.addEventListener('resize',()=>go(index));
     }
     setupCarousel(document.querySelector('[data-carousel="projects"]'),true);
