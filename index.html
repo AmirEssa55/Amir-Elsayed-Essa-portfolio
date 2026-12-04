@@ -181,6 +181,17 @@
     .cert-preview-button:hover img { transform:scale(1.035); }
     .cert-preview-overlay { position:absolute;inset:auto 12px 12px;background:rgba(8,17,31,.83);color:#fff;padding:9px 12px;border-radius:10px;font-size:.84rem;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s; }
     .cert-preview-button:hover .cert-preview-overlay,.cert-preview-button:focus-visible .cert-preview-overlay {opacity:1;transform:translateY(0);}
+
+/* Power BI Analyst certificate preview placeholder until its original image is added */
+.cert-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:18px 12px;background:linear-gradient(145deg,#fffdf4,#f2ead4);color:#1c1c1c;text-align:center;border:8px double #b89a48;}
+.cert-placeholder-brand{font-size:.62rem;letter-spacing:.18em;font-weight:800;color:#6f5b25;}
+.cert-placeholder strong{font-family:Georgia,serif;font-size:clamp(1.45rem,4vw,2.15rem);font-weight:500;}
+.cert-placeholder em{font-family:Georgia,serif;color:#806c3c;font-size:.92rem;}
+.cert-placeholder-name{font-family:Georgia,serif;font-size:1.45rem;font-style:italic;border-bottom:1px solid #9d895a;padding:0 12px 7px;}
+.cert-placeholder b{font-size:.67rem;letter-spacing:.14em;color:#51421d;}
+.cert-placeholder small{font-size:.68rem;max-width:90%;line-height:1.45;color:#665b45;}
+.cert-placeholder-footer{font-size:.55rem;letter-spacing:.12em;color:#6f5b25;}
+
     .cert-details h3 { margin:4px 0 6px; } .cert-details p { color:var(--muted); margin:0 0 7px; }
     .cert-small { font-size:.88rem; } .cert-mark { display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:16px;color:#101d2d;background:linear-gradient(135deg,#f1cf74,#d6a742);font-size:1.6rem; }
     .cert-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:12px; }
@@ -683,12 +694,26 @@ body.light-theme .status {
         <div class="cert-carousel carousel-shell" data-carousel="certificates">
           <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous certificate" disabled>‹</button>
           <div class="carousel-window"><div class="cert-grid carousel-track">
-          <article class="panel cert-card">
-            <button class="cert-preview-button" type="button" id="certificate-viewer-open" aria-label="Open certificate full screen"><img src="certificate-preview.png" alt="Preview of Amir's Data Analysis Diploma certificate"><span class="cert-preview-overlay">Click to view full screen ↗</span></button>
-            <div class="cert-details"><span class="status">Completed · 40 hours</span><h3>Data Analysis Diploma — Excel & Power BI</h3><p>Pioneers Hub Academy · February 2026</p><p class="cert-small">Focus: data analysis and visualization</p><div class="cert-actions"><a class="btn btn-primary" href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
-          </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Microsoft Excel Fundamentals.pdf" data-certificate-title="Microsoft Excel Fundamentals" aria-label="Open Microsoft Excel Fundamentals certificate">
+                <img src="Microsoft Excel Fundamentals.webp" alt="Microsoft Excel Fundamentals certificate issued to Amir Essa"><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Microsoft Excel Fundamentals</h3><p>Science of Apps · December 2026</p><p class="cert-small">Demonstrating proficiency in Microsoft Excel Fundamentals.</p><div class="cert-actions"><a class="btn btn-primary" href="Microsoft Excel Fundamentals.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Power BI Analyst.pdf" data-certificate-title="Power BI Analyst" aria-label="Open Power BI Analyst certificate">
+                <span class="cert-placeholder"><span class="cert-placeholder-brand">SCIENCE OF APPS</span><strong>Certificate</strong><em>of Achievement</em><span class="cert-placeholder-name">Amir Essa</span><b>POWER BI ANALYST</b><small>Demonstrating proficiency in Power BI Analyst</small><span class="cert-placeholder-footer">Science of Apps · 2026</span></span><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Power BI Analyst</h3><p>Science of Apps · December 2026</p><p class="cert-small">Demonstrating proficiency in Power BI Analyst.</p><div class="cert-actions"><a class="btn btn-primary" href="Power BI Analyst.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Advanced Excel.pdf" data-certificate-title="Advanced Excel" aria-label="Open Advanced Excel certificate">
+                <img src="Advanced Excel.webp" alt="Advanced Excel certificate issued to Amir Essa"><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Advanced Excel</h3><p>Science of Apps · December 2026</p><p class="cert-small">Demonstrating proficiency in Advanced Excel and Formulas.</p><div class="cert-actions"><a class="btn btn-primary" href="Advanced Excel.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
           </div></div>
-          <button class="carousel-arrow carousel-next" type="button" aria-label="Next certificate" disabled>›</button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next certificate">›</button>
           <div class="carousel-dots" aria-label="Certificate carousel position"></div>
         </div>
       </div>
@@ -701,7 +726,7 @@ body.light-theme .status {
       <span class="gallery-caption" id="gallery-caption">Sales Dashboard</span>
       <button class="gallery-next" type="button" aria-label="Next image">›</button>
     </div>
-    <div class="pdf-modal" id="certificate-modal" aria-hidden="true"><div class="pdf-modal-header"><strong>Power BI & Data Analysis Certificate</strong><a href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open PDF ↗</a><button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button></div><iframe src="Power-BI-Data-Analysis-Certificate.pdf" title="Certificate PDF full-screen viewer"></iframe></div>
+    <div class="pdf-modal" id="certificate-modal" aria-hidden="true"><div class="pdf-modal-header"><strong id="certificate-viewer-title">Certificate</strong><a id="certificate-viewer-link" href="#" target="_blank" rel="noopener">Open PDF ↗</a><button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button></div><iframe id="certificate-viewer-frame" src="about:blank" title="Certificate PDF full-screen viewer"></iframe></div>
     <section id="education">
       <div class="container">
         <div class="section-head"><div class="section-kicker">Education</div><h2>Academic background</h2></div>
@@ -768,11 +793,14 @@ body.light-theme .status {
     document.addEventListener('keydown',event=>{if(!galleryModal.classList.contains('open'))return;if(event.key==='Escape')closeGallery();if(event.key==='ArrowLeft')showGalleryImage(galleryIndex-1);if(event.key==='ArrowRight')showGalleryImage(galleryIndex+1);});
 
     const certModal=document.getElementById('certificate-modal');
-    const openCert=document.getElementById('certificate-viewer-open');
     const closeCert=document.getElementById('certificate-viewer-close');
-    function showCert(){certModal.classList.add('open');certModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
-    function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
-    openCert?.addEventListener('click',showCert); closeCert?.addEventListener('click',hideCert);
+    const certFrame=document.getElementById('certificate-viewer-frame');
+    const certTitle=document.getElementById('certificate-viewer-title');
+    const certLink=document.getElementById('certificate-viewer-link');
+    function showCert(pdf,title){certFrame.src=pdf;certTitle.textContent=title;certLink.href=pdf;certModal.classList.add('open');certModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
+    function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');certFrame.src='about:blank';document.body.classList.remove('modal-open');}
+    document.querySelectorAll('[data-certificate-pdf]').forEach(button=>button.addEventListener('click',()=>showCert(button.dataset.certificatePdf,button.dataset.certificateTitle)));
+    closeCert?.addEventListener('click',hideCert);
     document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&certModal.classList.contains('open'))hideCert();});
 
 
