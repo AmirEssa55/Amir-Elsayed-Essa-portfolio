@@ -181,6 +181,17 @@
     .cert-preview-button:hover img { transform:scale(1.035); }
     .cert-preview-overlay { position:absolute;inset:auto 12px 12px;background:rgba(8,17,31,.83);color:#fff;padding:9px 12px;border-radius:10px;font-size:.84rem;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s; }
     .cert-preview-button:hover .cert-preview-overlay,.cert-preview-button:focus-visible .cert-preview-overlay {opacity:1;transform:translateY(0);}
+
+/* Power BI Analyst certificate preview placeholder until its original image is added */
+.cert-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:18px 12px;background:linear-gradient(145deg,#fffdf4,#f2ead4);color:#1c1c1c;text-align:center;border:8px double #b89a48;}
+.cert-placeholder-brand{font-size:.62rem;letter-spacing:.18em;font-weight:800;color:#6f5b25;}
+.cert-placeholder strong{font-family:Georgia,serif;font-size:clamp(1.45rem,4vw,2.15rem);font-weight:500;}
+.cert-placeholder em{font-family:Georgia,serif;color:#806c3c;font-size:.92rem;}
+.cert-placeholder-name{font-family:Georgia,serif;font-size:1.45rem;font-style:italic;border-bottom:1px solid #9d895a;padding:0 12px 7px;}
+.cert-placeholder b{font-size:.67rem;letter-spacing:.14em;color:#51421d;}
+.cert-placeholder small{font-size:.68rem;max-width:90%;line-height:1.45;color:#665b45;}
+.cert-placeholder-footer{font-size:.55rem;letter-spacing:.12em;color:#6f5b25;}
+
     .cert-details h3 { margin:4px 0 6px; } .cert-details p { color:var(--muted); margin:0 0 7px; }
     .cert-small { font-size:.88rem; } .cert-mark { display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:16px;color:#101d2d;background:linear-gradient(135deg,#f1cf74,#d6a742);font-size:1.6rem; }
     .cert-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:12px; }
@@ -227,21 +238,21 @@
     /* High-contrast, clean light theme */
     body.light-theme {
       --bg:#fbfcfe;--bg-soft:#f0f4f8;--panel:#ffffff;--panel-solid:#ffffff;
-      --line:rgba(31,49,73,.20);--text:#142238;--muted:#43566e;
+      --line:rgba(31,49,73,.20);--text:#142238;--muted:#34465d;
       --teal:#087f78;--teal-dark:#075e58;--blue:#2868c7;
       --shadow:0 16px 42px rgba(26,45,69,.10);
       background:radial-gradient(ellipse at 12% 4%,rgba(8,127,120,.055),transparent 34rem),radial-gradient(ellipse at 92% 22%,rgba(40,104,199,.045),transparent 30rem),var(--bg);color:var(--text);
     }
     body.light-theme .topbar { background:rgba(251,252,254,.96); }
     body.light-theme .hero-role,body.light-theme .about-copy { color:#263b55; }
-    body.light-theme .hero-copy,body.light-theme .section-intro,body.light-theme .project p,body.light-theme .education-card p,body.light-theme .contact-panel p,body.light-theme .info-row span:first-child { color:#43566e; }
+    body.light-theme .hero-copy,body.light-theme .section-intro,body.light-theme .project p,body.light-theme .education-card p,body.light-theme .contact-panel p,body.light-theme .info-row span:first-child { color:#34465d; }
     body.light-theme .interactive-chart { background:linear-gradient(145deg,#ffffff,#f1f6fb);border-color:rgba(8,127,120,.25); }
-    body.light-theme .chart-label { color:#43566e; }
-    body.light-theme .chart-footer { color:#52677f; }
-    body.light-theme .chart-grid path { stroke:#52677f;stroke-opacity:.20; }
+    body.light-theme .chart-label { color:#34465d; }
+    body.light-theme .chart-footer { color:#40536b; }
+    body.light-theme .chart-grid path { stroke:#40536b;stroke-opacity:.20; }
     body.light-theme .fact { background:linear-gradient(145deg,#ffffff,#f4f7fb); }
     body.light-theme .tag { color:#075e58;background:rgba(8,127,120,.09);border-color:rgba(8,127,120,.2); }
-    body.light-theme .nav-links a { color:#43566e; }
+    body.light-theme .nav-links a { color:#34465d; }
     body.light-theme .nav-links a:hover,body.light-theme .nav-links a:focus-visible { color:var(--teal-dark); }
     body.light-theme .btn-secondary { color:var(--text);background:#ffffff;border-color:rgba(31,49,73,.22); }
     body.light-theme .contact-links a,body.light-theme .call-details summary,body.light-theme .call-options a { color:#263b55;background:#ffffff;border-color:rgba(31,49,73,.20); }
@@ -253,7 +264,7 @@
     body.light-theme .job ul { color:#344a63; }
     body.light-theme .status { color:#23466f;background:#edf4ff;border-color:#c3d5ef; }
     body.light-theme .contact-panel { background:linear-gradient(120deg,#ffffff,#eef7f7);border-color:rgba(31,49,73,.16); }
-    body.light-theme footer { color:#52677f; }
+    body.light-theme footer { color:#40536b; }
     body.light-theme .call-options a:hover,body.light-theme .contact-links a:hover { color:var(--teal-dark); }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -353,7 +364,7 @@ section{padding:88px 0;}
 footer{border-top-color:rgba(147,180,210,.14);}
 /* A cleaner, softly tinted light palette */
 body.light-theme{
- --bg:#f5f8fc;--bg-soft:#eaf0f7;--panel:#ffffff;--panel-solid:#ffffff;--line:rgba(37,61,89,.16);--text:#14243a;--muted:#52657d;--teal:#087f78;--teal-dark:#075e58;--blue:#356fcb;--shadow:0 18px 48px rgba(34,57,84,.10);
+ --bg:#f5f8fc;--bg-soft:#eaf0f7;--panel:#ffffff;--panel-solid:#ffffff;--line:rgba(37,61,89,.16);--text:#14243a;--muted:#34465d;--teal:#087f78;--teal-dark:#075e58;--blue:#356fcb;--shadow:0 18px 48px rgba(34,57,84,.10);
  background:radial-gradient(ellipse at 7% 0%,rgba(8,127,120,.075),transparent 38rem),radial-gradient(ellipse at 95% 18%,rgba(53,111,203,.065),transparent 34rem),linear-gradient(180deg,#f8fbff,#f3f7fb 54%,#f8fbff);color:var(--text);
 }
 body.light-theme .topbar{background:rgba(248,251,255,.86);border-bottom-color:rgba(37,61,89,.12);}
@@ -483,6 +494,58 @@ body.light-theme .status {
   color: #2d435d;
 }
 
+
+    /* Stronger contrast for descriptive details beneath section headings in Day Mode */
+    body.light-theme .section-intro,
+    body.light-theme .hero-copy,
+    body.light-theme .project p,
+    body.light-theme .project-note,
+    body.light-theme .cert-details p,
+    body.light-theme .education-card p,
+    body.light-theme .contact-panel p,
+    body.light-theme .about-copy,
+    body.light-theme .job ul,
+    body.light-theme .company,
+    body.light-theme .date,
+    body.light-theme .info-row span:first-child,
+    body.light-theme .fact span,
+    body.light-theme footer {
+      color: #1d2d43 !important;
+    }
+
+
+/* Balanced sizing: keep project and certificate windows compact without removing details */
+@media (min-width: 1001px) {
+  .projects-carousel { width: calc(100% + 48px); margin-left: -24px; }
+  .projects-carousel .project,
+  .projects-carousel .project.featured { flex: 0 0 min(92%, 1100px); width: min(92%, 1100px); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .projects-carousel .project,
+  .projects-carousel .project.featured { flex-basis: 92%; width: 92%; }
+}
+.projects-carousel .project { padding: 21px 23px; }
+.projects-carousel .project.featured { padding: 22px 24px; }
+.projects-carousel .project-gallery.global-gallery img { height: clamp(150px, 15vw, 205px); }
+.projects-carousel .project-gallery.hr-gallery img { height: clamp(185px, 19vw, 255px); }
+.cert-carousel .carousel-window { width: 100%; }
+.cert-carousel .cert-grid { display: flex !important; justify-content: flex-start !important; width: max-content; max-width: none; margin: 0; gap: 18px; }
+.cert-carousel .cert-card { display: flex !important; flex: 0 0 min(100%, 430px) !important; width: min(100%, 430px); padding: 15px; gap: 11px; }
+.cert-carousel .cert-preview-button { width: 100%; aspect-ratio: 16 / 10; height: auto; max-height: 270px; border-radius: 15px; }
+.cert-carousel .cert-preview-button img { width: 100%; height: 100%; object-fit: contain; }
+.cert-carousel .cert-details h3 { font-size: 1.02rem; }
+.cert-carousel .cert-details p { font-size: .86rem; }
+.cert-carousel .cert-actions { margin-top: 8px; }
+@media (max-width: 760px) {
+  .projects-carousel { width: 100%; margin-left: 0; }
+  .projects-carousel .project,
+  .projects-carousel .project.featured { flex-basis: 100%; width: 100%; padding: 20px; }
+  .projects-carousel .project-gallery.global-gallery img { height: clamp(125px, 34vw, 175px); }
+  .projects-carousel .project-gallery.hr-gallery img { height: auto; max-height: 260px; }
+  .cert-carousel .cert-grid { justify-content: flex-start !important; }
+  .cert-carousel .cert-card { flex-basis: min(100%, 430px) !important; }
+  .cert-carousel .cert-preview-button { max-height: 235px; }
+}
 </style>
 </head>
 <body>
@@ -651,14 +714,34 @@ body.light-theme .status {
       <div class="container">
         <div class="section-head"><div class="section-kicker">Certification</div><h2>Learning & credentials.</h2><p class="section-intro">Professional training supporting my data analytics journey.</p></div>
         <div class="cert-carousel carousel-shell" data-carousel="certificates">
-          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous certificate" disabled>‹</button>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous certificate">‹</button>
           <div class="carousel-window"><div class="cert-grid carousel-track">
-          <article class="panel cert-card">
-            <button class="cert-preview-button" type="button" id="certificate-viewer-open" aria-label="Open certificate full screen"><img src="certificate-preview.png" alt="Preview of Amir's Data Analysis Diploma certificate"><span class="cert-preview-overlay">Click to view full screen ↗</span></button>
-            <div class="cert-details"><span class="status">Completed · 40 hours</span><h3>Data Analysis Diploma — Excel & Power BI</h3><p>Pioneers Hub Academy · February 2026</p><p class="cert-small">Focus: data analysis and visualization</p><div class="cert-actions"><a class="btn btn-primary" href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
-          </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Power-BI-Data-Analysis-Certificate.pdf" data-certificate-title="Power BI Data Analysis" aria-label="Open Power BI Data Analysis certificate">
+                <img src="certificate-preview.png" alt="Power BI Data Analysis certificate"><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Power BI Data Analysis</h3><p>Science of Apps · December 2026</p><p class="cert-small">Power BI Data Analysis certificate.</p><div class="cert-actions"><a class="btn btn-primary" href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Power BI Analyst.webp" data-certificate-title="Power BI Analyst" aria-label="Open Power BI Analyst certificate">
+                <span class="cert-placeholder"><span class="cert-placeholder-brand">SCIENCE OF APPS</span><strong>Certificate</strong><em>of Achievement</em><span class="cert-placeholder-name">Power BI Analyst</span><b>POWER BI ANALYST</b><small>Power BI Analyst certificate preview</small><span class="cert-placeholder-footer">Upload Power BI Analyst.webp</span></span><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Power BI Analyst</h3><p>Science of Apps · December 2026</p><p class="cert-small">Demonstrating proficiency in Microsoft Power BI Analysis</p><div class="cert-actions"><a class="btn btn-primary" href="Power BI Analyst.webp" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Advanced Excel.webp" data-certificate-title="Advanced Excel" aria-label="Open Advanced Excel certificate">
+                <img src="Advanced Excel.webp" alt="Advanced Excel certificate"><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Advanced Excel</h3><p>Science of Apps · December 2026</p><p class="cert-small">Demonstrating proficiency in Advanced Excel</p><div class="cert-actions"><a class="btn btn-primary" href="Advanced Excel.webp" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
+            <article class="panel cert-card">
+              <button class="cert-preview-button" type="button" data-certificate-pdf="Microsoft Excel Fundamentals.webp" data-certificate-title="Microsoft Excel Fundamentals" aria-label="Open Microsoft Excel Fundamentals certificate">
+                <img src="Microsoft Excel Fundamentals.webp" alt="Microsoft Excel Fundamentals certificate"><span class="cert-preview-overlay">Click to view certificate ↗</span>
+              </button>
+              <div class="cert-details"><span class="status">Science of Apps</span><h3>Microsoft Excel Fundamentals</h3><p>Science of Apps · December 2026</p><p class="cert-small">Demonstrating proficiency in Microsoft Excel Fundamentals</p><div class="cert-actions"><a class="btn btn-primary" href="Microsoft Excel Fundamentals.webp" target="_blank" rel="noopener">Open certificate ↗</a></div></div>
+            </article>
           </div></div>
-          <button class="carousel-arrow carousel-next" type="button" aria-label="Next certificate" disabled>›</button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next certificate">›</button>
           <div class="carousel-dots" aria-label="Certificate carousel position"></div>
         </div>
       </div>
@@ -671,7 +754,7 @@ body.light-theme .status {
       <span class="gallery-caption" id="gallery-caption">Sales Dashboard</span>
       <button class="gallery-next" type="button" aria-label="Next image">›</button>
     </div>
-    <div class="pdf-modal" id="certificate-modal" aria-hidden="true"><div class="pdf-modal-header"><strong>Power BI & Data Analysis Certificate</strong><a href="Power-BI-Data-Analysis-Certificate.pdf" target="_blank" rel="noopener">Open PDF ↗</a><button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button></div><iframe src="Power-BI-Data-Analysis-Certificate.pdf" title="Certificate PDF full-screen viewer"></iframe></div>
+    <div class="pdf-modal" id="certificate-modal" aria-hidden="true"><div class="pdf-modal-header"><strong id="certificate-viewer-title">Certificate</strong><a id="certificate-viewer-link" href="#" target="_blank" rel="noopener">Open PDF ↗</a><button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button></div><iframe id="certificate-viewer-frame" src="about:blank" title="Certificate PDF full-screen viewer"></iframe></div>
     <section id="education">
       <div class="container">
         <div class="section-head"><div class="section-kicker">Education</div><h2>Academic background</h2></div>
@@ -717,8 +800,8 @@ body.light-theme .status {
 
     const themeToggle=document.getElementById('theme-toggle');
     function setTheme(light){document.body.classList.toggle('light-theme',light);themeToggle.textContent=light?'🌙':'☀️';themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');themeToggle.title=light?'Switch to dark mode':'Switch to light mode';try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch(e){}}
-    let savedTheme='dark';try{savedTheme=localStorage.getItem('portfolio-theme')||'dark'}catch(e){}
-    setTheme(savedTheme==='light');themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light-theme')));
+    // Always open in dark mode by default; the visitor can switch to light mode manually.
+    setTheme(false);themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light-theme')));
 
     // Full-screen project gallery with arrow controls and keyboard navigation.
     const galleryModal=document.getElementById('project-gallery-modal');
@@ -738,11 +821,14 @@ body.light-theme .status {
     document.addEventListener('keydown',event=>{if(!galleryModal.classList.contains('open'))return;if(event.key==='Escape')closeGallery();if(event.key==='ArrowLeft')showGalleryImage(galleryIndex-1);if(event.key==='ArrowRight')showGalleryImage(galleryIndex+1);});
 
     const certModal=document.getElementById('certificate-modal');
-    const openCert=document.getElementById('certificate-viewer-open');
     const closeCert=document.getElementById('certificate-viewer-close');
-    function showCert(){certModal.classList.add('open');certModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
-    function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
-    openCert?.addEventListener('click',showCert); closeCert?.addEventListener('click',hideCert);
+    const certFrame=document.getElementById('certificate-viewer-frame');
+    const certTitle=document.getElementById('certificate-viewer-title');
+    const certLink=document.getElementById('certificate-viewer-link');
+    function showCert(pdf,title){certFrame.src=pdf;certTitle.textContent=title;certLink.href=pdf;certModal.classList.add('open');certModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
+    function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');certFrame.src='about:blank';document.body.classList.remove('modal-open');}
+    document.querySelectorAll('[data-certificate-pdf]').forEach(button=>button.addEventListener('click',()=>showCert(button.dataset.certificatePdf,button.dataset.certificateTitle)));
+    closeCert?.addEventListener('click',hideCert);
     document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&certModal.classList.contains('open'))hideCert();});
 
 
@@ -751,11 +837,11 @@ body.light-theme .status {
       if(!shell)return;
       const windowEl=shell.querySelector('.carousel-window'), track=shell.querySelector('.carousel-track');
       const cards=[...track.children], prev=shell.querySelector('.carousel-prev'), next=shell.querySelector('.carousel-next'), dots=shell.querySelector('.carousel-dots');
-      if(cards.length<2){prev.disabled=true;next.disabled=true;return;}
+      if(cards.length<2){if(prev)prev.disabled=true;if(next)next.disabled=true;return;}
       let index=0, paused=false, timer=null;
       cards.forEach((_,i)=>{const dot=document.createElement('button');dot.className='carousel-dot'+(i===0?' active':'');dot.setAttribute('aria-label',`Go to item ${i+1}`);dot.addEventListener('click',()=>go(i));dots.appendChild(dot);});
-      function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft-track.offsetLeft;track.style.transform=`translateX(${-offset}px)`;dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
-      prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
+      function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft-(windowEl.clientWidth-card.offsetWidth)/2;track.style.transform=`translateX(${-offset}px)`;cards.forEach((item,i)=>item.classList.toggle('is-active',i===index));dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
+      prev?.addEventListener('click',()=>go(index-1));next?.addEventListener('click',()=>go(index+1));
       shell.addEventListener('mouseenter',()=>paused=true);shell.addEventListener('mouseleave',()=>paused=false);shell.addEventListener('focusin',()=>paused=true);shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget))paused=false;});
       if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},3500);}
       window.addEventListener('resize',()=>go(index));
@@ -816,3 +902,36 @@ body.light-theme .status {
   </script>
 </body>
 </html>
+
+<style id="carousel-focus-update">
+/* Smaller dashboard thumbnails inside project cards */
+.projects-carousel .project-gallery.global-gallery{max-width:760px;margin-left:auto;margin-right:auto;gap:10px;}
+.projects-carousel .project-gallery.global-gallery img{height:clamp(118px,12vw,158px);}
+.projects-carousel .project-gallery.hr-gallery{max-width:690px;margin-left:auto;margin-right:auto;gap:12px;}
+.projects-carousel .project-gallery.hr-gallery img{height:clamp(150px,16vw,205px);}
+/* Focus carousel: active card is larger; neighboring cards remain visible */
+.carousel-window{overflow:hidden;padding:18px 0 22px;margin:-18px 0 -22px;}
+.carousel-track{align-items:center;gap:20px;}
+.carousel-track>.project,.carousel-track>.cert-card{transform:scale(.82);opacity:.58;filter:saturate(.78);transition:transform .65s cubic-bezier(.22,.72,.2,1),opacity .5s,filter .5s,box-shadow .5s;}
+.carousel-track>.is-active{transform:scale(1);opacity:1;filter:none;z-index:2;box-shadow:0 22px 52px rgba(0,0,0,.24);}
+.projects-carousel .project,.projects-carousel .project.featured{flex:0 0 min(76%,850px);width:min(76%,850px);}
+.cert-carousel .cert-grid{justify-content:flex-start!important;}
+.cert-carousel .cert-card{flex:0 0 min(62%,410px)!important;width:min(62%,410px);}
+.cert-carousel .cert-preview-button{aspect-ratio:16/10;max-height:220px;}
+.cert-carousel .cert-card{padding:13px;gap:9px;}
+.cert-carousel .cert-details h3{font-size:.98rem;}
+.cert-carousel .cert-details p{font-size:.82rem;}
+.cert-placeholder{min-height:180px;}
+body.light-theme .carousel-track>.is-active{box-shadow:0 22px 48px rgba(34,57,84,.16);}
+@media(max-width:760px){
+ .carousel-shell{padding-left:30px;padding-right:30px;}
+ .projects-carousel .project,.projects-carousel .project.featured{flex-basis:86%;width:86%;padding:20px;}
+ .cert-carousel .cert-card{flex-basis:78%!important;width:78%;}
+ .projects-carousel .project-gallery.global-gallery{max-width:100%;}
+ .projects-carousel .project-gallery.global-gallery img{height:clamp(105px,28vw,145px);}
+ .projects-carousel .project-gallery.hr-gallery{max-width:100%;}
+ .projects-carousel .project-gallery.hr-gallery img{height:auto;max-height:180px;}
+}
+@media(max-width:480px){.projects-carousel .project,.projects-carousel .project.featured{flex-basis:90%;width:90%;}.cert-carousel .cert-card{flex-basis:84%!important;width:84%;}}
+@media(prefers-reduced-motion:reduce){.carousel-track>.project,.carousel-track>.cert-card{transition:none!important;}}
+</style>
