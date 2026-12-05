@@ -754,7 +754,24 @@ body.light-theme .status {
       <span class="gallery-caption" id="gallery-caption">Sales Dashboard</span>
       <button class="gallery-next" type="button" aria-label="Next image">›</button>
     </div>
-    <div class="pdf-modal" id="certificate-modal" aria-hidden="true"><div class="pdf-modal-header"><strong id="certificate-viewer-title">Certificate</strong><a id="certificate-viewer-link" href="#" target="_blank" rel="noopener">Open PDF ↗</a><button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button></div><iframe id="certificate-viewer-frame" src="about:blank" title="Certificate PDF full-screen viewer"></iframe></div>
+    <div class="pdf-modal certificate-viewer" id="certificate-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Certificate viewer">
+      <div class="pdf-modal-header certificate-viewer-header">
+        <div class="certificate-viewer-heading"><span class="certificate-viewer-kicker">CERTIFICATE PREVIEW</span><strong id="certificate-viewer-title">Certificate</strong></div>
+        <div class="certificate-viewer-tools" id="certificate-image-tools" hidden>
+          <button type="button" id="certificate-zoom-out" aria-label="Zoom out">−</button>
+          <span id="certificate-zoom-level">100%</span>
+          <button type="button" id="certificate-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="certificate-fit" aria-label="Fit certificate to screen">Fit</button>
+        </div>
+        <a id="certificate-viewer-link" href="#" target="_blank" rel="noopener">Open original ↗</a>
+        <button type="button" id="certificate-viewer-fullscreen" aria-label="Enter full screen">⛶</button>
+        <button type="button" id="certificate-viewer-close" aria-label="Close certificate viewer">✕ Close</button>
+      </div>
+      <div class="certificate-viewer-stage" id="certificate-viewer-stage">
+        <img id="certificate-viewer-image" src="" alt="Full-size certificate" hidden>
+        <iframe id="certificate-viewer-frame" src="about:blank" title="Certificate PDF full-screen viewer" hidden></iframe>
+      </div>
+    </div>
     <section id="education">
       <div class="container">
         <div class="section-head"><div class="section-kicker">Education</div><h2>Academic background</h2></div>
@@ -822,12 +839,32 @@ body.light-theme .status {
     const certModal=document.getElementById('certificate-modal');
     const closeCert=document.getElementById('certificate-viewer-close');
     const certFrame=document.getElementById('certificate-viewer-frame');
+    const certImage=document.getElementById('certificate-viewer-image');
     const certTitle=document.getElementById('certificate-viewer-title');
     const certLink=document.getElementById('certificate-viewer-link');
-    function showCert(pdf,title){certFrame.src=pdf;certTitle.textContent=title;certLink.href=pdf;certModal.classList.add('open');certModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
-    function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');certFrame.src='about:blank';document.body.classList.remove('modal-open');}
+    const certTools=document.getElementById('certificate-image-tools');
+    const certZoomLabel=document.getElementById('certificate-zoom-level');
+    const certStage=document.getElementById('certificate-viewer-stage');
+    let certZoom=1;
+    function applyCertZoom(){certImage.style.transform=`scale(${certZoom})`;certZoomLabel.textContent=`${Math.round(certZoom*100)}%`;}
+    function resetCertZoom(){certZoom=1;applyCertZoom();certStage.scrollTop=0;certStage.scrollLeft=0;}
+    function showCert(file,title){
+      const isPdf=/\.pdf(?:$|[?#])/i.test(file);
+      certTitle.textContent=title;certLink.href=file;
+      certImage.hidden=isPdf;certFrame.hidden=!isPdf;certTools.hidden=isPdf;
+      if(isPdf){certImage.removeAttribute('src');certFrame.src=file;}
+      else{certFrame.src='about:blank';certImage.src=file;resetCertZoom();}
+      certModal.classList.add('open');certModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+    }
+    function hideCert(){certModal.classList.remove('open');certModal.setAttribute('aria-hidden','true');certFrame.src='about:blank';certImage.removeAttribute('src');document.body.classList.remove('modal-open');}
     document.querySelectorAll('[data-certificate-pdf]').forEach(button=>button.addEventListener('click',()=>showCert(button.dataset.certificatePdf,button.dataset.certificateTitle)));
+    document.getElementById('certificate-zoom-in')?.addEventListener('click',()=>{certZoom=Math.min(3,certZoom+.2);applyCertZoom();});
+    document.getElementById('certificate-zoom-out')?.addEventListener('click',()=>{certZoom=Math.max(.5,certZoom-.2);applyCertZoom();});
+    document.getElementById('certificate-fit')?.addEventListener('click',resetCertZoom);
+    document.getElementById('certificate-viewer-fullscreen')?.addEventListener('click',()=>{if(!document.fullscreenElement)certModal.requestFullscreen?.();else document.exitFullscreen?.();});
     closeCert?.addEventListener('click',hideCert);
+    certModal.addEventListener('click',e=>{if(e.target===certModal)hideCert();});
+    certStage.addEventListener('wheel',e=>{if(certImage.hidden||!e.ctrlKey)return;e.preventDefault();certZoom=Math.max(.5,Math.min(3,certZoom+(e.deltaY<0?.1:-.1)));applyCertZoom();},{passive:false});
     document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&certModal.classList.contains('open'))hideCert();});
 
 
@@ -899,6 +936,25 @@ body.light-theme .status {
     }
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+
+<style id="certificate-fullscreen-viewer-polish">
+/* Full-screen certificate viewer: clear document stage, image zoom and compact toolbar */
+.certificate-viewer{z-index:10020;background:rgba(3,8,16,.985);backdrop-filter:blur(18px);}
+.certificate-viewer-header{min-height:72px;padding:12px clamp(14px,3vw,34px);gap:14px;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0,0,0,.22);}
+.certificate-viewer-heading{display:flex;flex-direction:column;gap:3px;flex:1;min-width:150px;}
+.certificate-viewer-kicker{font-size:.62rem;letter-spacing:.17em;color:#70d8d0;font-weight:800;}
+.certificate-viewer-heading strong{font-size:1rem;color:#f2f6fc;}
+.certificate-viewer-tools{display:flex;align-items:center;gap:8px;color:#dce8f6;font-size:.8rem;}
+.certificate-viewer-tools button,.certificate-viewer-header>a,.certificate-viewer-header>button{color:#e7effa;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;text-decoration:none;cursor:pointer;min-width:38px;}
+.certificate-viewer-tools button:hover,.certificate-viewer-header>a:hover,.certificate-viewer-header>button:hover{background:rgba(91,220,205,.16);border-color:rgba(91,220,205,.55);}
+#certificate-zoom-level{min-width:42px;text-align:center;font-variant-numeric:tabular-nums;}
+.certificate-viewer-stage{position:relative;flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:clamp(14px,3vw,38px);background:radial-gradient(ellipse at center,rgba(34,53,76,.52),rgba(5,11,20,.98) 72%);}
+.certificate-viewer-stage>[hidden]{display:none!important;}
+.certificate-viewer-stage>img{display:block;max-width:min(94vw,1600px);max-height:calc(100vh - 145px);width:auto;height:auto;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:5px;box-shadow:0 24px 90px rgba(0,0,0,.62);transform-origin:center center;transition:transform .16s ease;}
+.certificate-viewer-stage>iframe{border:0;width:100%;height:100%;min-height:70vh;background:#fff;border-radius:8px;box-shadow:0 18px 65px rgba(0,0,0,.35);}
+@media(max-width:680px){.certificate-viewer-header{flex-wrap:wrap;gap:9px;padding:10px 12px}.certificate-viewer-heading{flex-basis:100%;}.certificate-viewer-tools{order:2}.certificate-viewer-header>a{order:3;margin-left:auto}.certificate-viewer-header>button{order:4}.certificate-viewer-stage{padding:12px}.certificate-viewer-stage>img{max-width:100%;max-height:calc(100vh - 170px);}}
+@media(prefers-reduced-motion:reduce){.certificate-viewer-stage>img{transition:none;}}
+</style>
 </body>
 </html>
 
@@ -933,4 +989,89 @@ body.light-theme .carousel-track>.is-active{box-shadow:0 22px 48px rgba(34,57,84
 }
 @media(max-width:480px){.projects-carousel .project,.projects-carousel .project.featured{flex-basis:90%;width:90%;}.cert-carousel .cert-card{flex-basis:84%!important;width:84%;}}
 @media(prefers-reduced-motion:reduce){.carousel-track>.project,.carousel-track>.cert-card{transition:none!important;}}
+</style>
+
+<style id="certificate-preview-polish">
+/* Certificate showcase: larger, framed document previews with a clear viewing cue */
+.cert-carousel .cert-card{
+  flex:0 0 min(70%,470px)!important;
+  width:min(70%,470px);
+  padding:17px;
+  gap:13px;
+  border:1px solid rgba(117,169,255,.2);
+  background:linear-gradient(155deg,rgba(22,37,58,.98),rgba(10,20,34,.98));
+  border-radius:22px;
+}
+.cert-carousel .cert-preview-button{
+  aspect-ratio:16/10;
+  max-height:292px;
+  border:1px solid rgba(180,205,237,.28);
+  border-radius:16px;
+  background:radial-gradient(ellipse at 50% 42%,#263d59 0%,#14243a 58%,#0c1728 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.22);
+  padding:12px;
+}
+.cert-carousel .cert-preview-button img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:5px;
+  box-shadow:0 8px 22px rgba(0,0,0,.3);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.cert-carousel .cert-preview-button:hover img,
+.cert-carousel .cert-preview-button:focus-visible img{
+  transform:scale(1.025);
+  box-shadow:0 12px 28px rgba(0,0,0,.4);
+}
+.cert-carousel .cert-preview-overlay{
+  inset:auto 20px 19px;
+  width:max-content;
+  max-width:calc(100% - 40px);
+  margin:auto;
+  padding:8px 13px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  background:rgba(5,13,24,.88);
+  color:#f4f8ff;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.01em;
+  opacity:.94;
+  transform:translateY(0);
+  box-shadow:0 5px 18px rgba(0,0,0,.22);
+}
+.cert-carousel .cert-preview-button:hover .cert-preview-overlay,
+.cert-carousel .cert-preview-button:focus-visible .cert-preview-overlay{
+  background:rgba(12,31,49,.96);
+  border-color:rgba(69,214,197,.55);
+}
+.cert-carousel .cert-details{padding:1px 3px 3px;}
+.cert-carousel .cert-details .status{margin-bottom:5px;}
+.cert-carousel .cert-details h3{font-size:1.08rem;margin:5px 0 6px;}
+.cert-carousel .cert-details p{font-size:.87rem;line-height:1.5;}
+.cert-carousel .cert-actions .btn{padding:9px 14px;font-size:.83rem;}
+body.light-theme .cert-carousel .cert-card{
+  background:linear-gradient(155deg,#fff,#f2f7fc);
+  border-color:rgba(67,105,151,.2);
+  box-shadow:0 12px 30px rgba(34,57,84,.08);
+}
+body.light-theme .cert-carousel .cert-preview-button{
+  background:radial-gradient(ellipse at 50% 42%,#dce8f4 0%,#c8d7e8 58%,#b8cadd 100%);
+  border-color:rgba(72,102,139,.28);
+}
+@media(max-width:760px){
+  .cert-carousel .cert-card{flex-basis:88%!important;width:88%;padding:14px;}
+  .cert-carousel .cert-preview-button{max-height:260px;padding:9px;}
+}
+@media(max-width:480px){
+  .cert-carousel .cert-card{flex-basis:92%!important;width:92%;}
+  .cert-carousel .cert-preview-button{aspect-ratio:4/3;max-height:230px;}
+  .cert-carousel .cert-preview-overlay{inset:auto 14px 14px;max-width:calc(100% - 28px);font-size:.72rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  .cert-carousel .cert-preview-button img,.cert-carousel .cert-preview-overlay{transition:none!important;}
+}
 </style>
