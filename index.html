@@ -514,15 +514,37 @@ body.light-theme .status {
     }
 
 
-/* Wider project windows only: expand the project carousel beyond the normal content column */
+/* Balanced sizing: keep project and certificate windows compact without removing details */
 @media (min-width: 1001px) {
-  .projects-carousel { width: calc(100% + 120px); margin-left: -60px; }
-  .projects-carousel .project { flex-basis: min(96%, 1280px); width: min(96%, 1280px); }
-  .projects-carousel .project.featured { flex-basis: min(96%, 1280px); }
+  .projects-carousel { width: calc(100% + 48px); margin-left: -24px; }
+  .projects-carousel .project,
+  .projects-carousel .project.featured { flex: 0 0 min(92%, 1100px); width: min(92%, 1100px); }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .projects-carousel .project,
-  .projects-carousel .project.featured { flex-basis: 94%; width: 94%; }
+  .projects-carousel .project.featured { flex-basis: 92%; width: 92%; }
+}
+.projects-carousel .project { padding: 21px 23px; }
+.projects-carousel .project.featured { padding: 22px 24px; }
+.projects-carousel .project-gallery.global-gallery img { height: clamp(150px, 15vw, 205px); }
+.projects-carousel .project-gallery.hr-gallery img { height: clamp(185px, 19vw, 255px); }
+.cert-carousel .carousel-window { width: 100%; }
+.cert-carousel .cert-grid { display: flex !important; justify-content: flex-start !important; width: max-content; max-width: none; margin: 0; gap: 18px; }
+.cert-carousel .cert-card { display: flex !important; flex: 0 0 min(100%, 430px) !important; width: min(100%, 430px); padding: 15px; gap: 11px; }
+.cert-carousel .cert-preview-button { width: 100%; aspect-ratio: 16 / 10; height: auto; max-height: 270px; border-radius: 15px; }
+.cert-carousel .cert-preview-button img { width: 100%; height: 100%; object-fit: contain; }
+.cert-carousel .cert-details h3 { font-size: 1.02rem; }
+.cert-carousel .cert-details p { font-size: .86rem; }
+.cert-carousel .cert-actions { margin-top: 8px; }
+@media (max-width: 760px) {
+  .projects-carousel { width: 100%; margin-left: 0; }
+  .projects-carousel .project,
+  .projects-carousel .project.featured { flex-basis: 100%; width: 100%; padding: 20px; }
+  .projects-carousel .project-gallery.global-gallery img { height: clamp(125px, 34vw, 175px); }
+  .projects-carousel .project-gallery.hr-gallery img { height: auto; max-height: 260px; }
+  .cert-carousel .cert-grid { justify-content: flex-start !important; }
+  .cert-carousel .cert-card { flex-basis: min(100%, 430px) !important; }
+  .cert-carousel .cert-preview-button { max-height: 235px; }
 }
 </style>
 </head>
@@ -692,7 +714,7 @@ body.light-theme .status {
       <div class="container">
         <div class="section-head"><div class="section-kicker">Certification</div><h2>Learning & credentials.</h2><p class="section-intro">Professional training supporting my data analytics journey.</p></div>
         <div class="cert-carousel carousel-shell" data-carousel="certificates">
-          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous certificate" disabled>‹</button>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous certificate">‹</button>
           <div class="carousel-window"><div class="cert-grid carousel-track">
             <article class="panel cert-card">
               <button class="cert-preview-button" type="button" data-certificate-pdf="Microsoft Excel Fundamentals.pdf" data-certificate-title="Microsoft Excel Fundamentals" aria-label="Open Microsoft Excel Fundamentals certificate">
@@ -809,11 +831,11 @@ body.light-theme .status {
       if(!shell)return;
       const windowEl=shell.querySelector('.carousel-window'), track=shell.querySelector('.carousel-track');
       const cards=[...track.children], prev=shell.querySelector('.carousel-prev'), next=shell.querySelector('.carousel-next'), dots=shell.querySelector('.carousel-dots');
-      if(cards.length<2){prev.disabled=true;next.disabled=true;return;}
+      if(cards.length<2){if(prev)prev.disabled=true;if(next)next.disabled=true;return;}
       let index=0, paused=false, timer=null;
       cards.forEach((_,i)=>{const dot=document.createElement('button');dot.className='carousel-dot'+(i===0?' active':'');dot.setAttribute('aria-label',`Go to item ${i+1}`);dot.addEventListener('click',()=>go(i));dots.appendChild(dot);});
-      function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft-track.offsetLeft;track.style.transform=`translateX(${-offset}px)`;dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
-      prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
+      function go(n){index=(n+cards.length)%cards.length;const card=cards[index];const offset=card.offsetLeft;track.style.transform=`translateX(${-offset}px)`;dots.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===index));}
+      prev?.addEventListener('click',()=>go(index-1));next?.addEventListener('click',()=>go(index+1));
       shell.addEventListener('mouseenter',()=>paused=true);shell.addEventListener('mouseleave',()=>paused=false);shell.addEventListener('focusin',()=>paused=true);shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget))paused=false;});
       if(autoMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(!paused)go(index+1)},3500);}
       window.addEventListener('resize',()=>go(index));
