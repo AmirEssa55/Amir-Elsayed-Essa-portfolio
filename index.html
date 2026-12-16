@@ -701,7 +701,11 @@ body.light-theme .status {
               <a href="Attrition Analysis.PNG" data-gallery="hr-attrition" data-caption="Attrition Analysis Dashboard"><img src="Attrition Analysis.PNG" alt="Attrition Analysis dashboard"></a>
             </div>
             <div class="project-links"><a class="btn btn-primary" href="https://www.linkedin.com/posts/amir-essa-87a957204_hranalytics-powerbi-peopleanalytics-activity-7533072348149673985-4LXo?utm_source=share&utm_medium=member_desktop&rcm=ACoAADQcNR4BD92gT0nuV3yMKHgB-n6it-bLIIA" target="_blank" rel="noopener">View on LinkedIn ↗</a></div><span class="status">Published project</span></article>
-          <article class="panel project"><div class="project-icon" aria-hidden="true">✦</div><h3>Future Project</h3><p>A third portfolio project will be added once the topic and analysis are selected.</p><span class="status">Coming soon</span></article>
+          <article class="panel project featured"><div class="project-icon" aria-hidden="true">⚽</div><h3>Premier League Performance Dashboard (2000–2024)</h3><p>An interactive Power BI dashboard exploring English Premier League statistics across seasons from 2000 to 2024, including champions and runners-up, Player of the Year, top goal scorers, assist leaders, and season rankings.</p>
+            <div class="project-gallery premier-league-gallery" aria-label="Premier League dashboard preview">
+              <a href="premier-league-dashboard.webp" data-gallery="premier-league" data-caption="Premier League Statistics Dashboard"><img src="premier-league-dashboard.webp" alt="English Premier League statistics dashboard covering 2000–2024"></a>
+            </div>
+            <div class="project-links"><a class="btn btn-primary" href="https://lnkd.in/p/dj8csVXa" target="_blank" rel="noopener">View on LinkedIn ↗</a></div><span class="status">Published project</span></article>
           </div></div>
           <button class="carousel-arrow carousel-next" type="button" aria-label="Next project">›</button>
           <div class="carousel-dots" aria-label="Project carousel position"></div>
@@ -955,6 +959,35 @@ body.light-theme .status {
 @media(max-width:680px){.certificate-viewer-header{flex-wrap:wrap;gap:9px;padding:10px 12px}.certificate-viewer-heading{flex-basis:100%;}.certificate-viewer-tools{order:2}.certificate-viewer-header>a{order:3;margin-left:auto}.certificate-viewer-header>button{order:4}.certificate-viewer-stage{padding:12px}.certificate-viewer-stage>img{max-width:100%;max-height:calc(100vh - 170px);}}
 @media(prefers-reduced-motion:reduce){.certificate-viewer-stage>img{transition:none;}}
 </style>
+
+<style id="premier-league-project-style">
+.projects-carousel .project-gallery.premier-league-gallery{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  max-width:1000px;
+  margin:18px auto 20px;
+}
+.projects-carousel .project-gallery.premier-league-gallery a{
+  width:100%;
+  max-width:900px;
+}
+.projects-carousel .project-gallery.premier-league-gallery img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:440px;
+  object-fit:contain;
+  padding:0;
+  background:#080f1b;
+}
+@media(max-width:760px){
+  .projects-carousel .project-gallery.premier-league-gallery img{
+    max-height:260px;
+  }
+}
+</style>
+
 </body>
 </html>
 
